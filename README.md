@@ -20,16 +20,3 @@ A lightweight, static web app for playing a Christmas-themed family word game on
 - `styles.css` — Responsive styling, safe-area support, team accents, and light/dark theme variables.
 - `app.js` — Word categories, game state, search, shuffling, and `localStorage` persistence.
 
-## Run Locally
-
-Open `index.html` directly in your browser. No installation or local server is required.
-
-## Deploy on GitHub Pages
-
-1. Push the repository to the `main` branch on GitHub.
-2. Go to **Settings > Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and save.
-
-## License
-
-See the [LICENSE](LICENSE) file for details.
