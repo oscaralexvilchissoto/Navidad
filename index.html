@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juego Navideño en Familia</title>
+
+  <!-- Fuentes redondeadas y legibles (con respaldo local si no hay internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Rutas relativas para que funcione tanto en local como en GitHub Pages -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="festive-strip" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="wrap">
+      <div class="title-row">
+        <h1 class="brand-title">Juego Navideño</h1>
+        <div class="header-pills">
+          <span class="remaining-pill" id="remainingBadge">0 libres</span>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">Modo oscuro</button>
+        </div>
+      </div>
+
+      <!-- Marcador de los dos equipos -->
+      <section class="scoreboard" aria-label="Marcador del juego">
+        <div class="score-card team-a" id="cardA">
+          <div class="score-meta">
+            <span class="team-label"><span class="team-dot" aria-hidden="true"></span>Equipo A</span>
+            <span class="team-tone">Dorado</span>
+          </div>
+          <strong class="score-value" id="scoreA">0</strong>
+        </div>
+
+        <div class="score-card team-b" id="cardB">
+          <div class="score-meta">
+            <span class="team-label"><span class="team-dot" aria-hidden="true"></span>Equipo B</span>
+            <span class="team-tone">Verde</span>
+          </div>
+          <strong class="score-value" id="scoreB">0</strong>
+        </div>
+      </section>
+
+      <!-- Estado actual y barra de progreso -->
+      <div class="status-bar">
+        <span id="leadText">Empate</span>
+        <span id="remainingText">Quedan 0 de 0</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Modos de orden y buscador -->
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Orden de las palabras">
+          <button type="button" class="seg-btn" data-mode="rand">Aleatorio</button>
+          <button type="button" class="seg-btn" data-mode="abc">A–Z</button>
+          <button type="button" class="seg-btn" data-mode="cat">Categorías</button>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar palabra..."
+            aria-label="Buscar palabra"
+          >
+          <button type="button" id="searchClear" class="search-clear" aria-label="Limpiar búsqueda" hidden>×</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap board">
+    <p class="hint-line">Toca cualquier palabra para asignar el punto, tacharla o corregir una marca.</p>
+    <div id="board"></div>
+
+    <footer class="app-footer">
+      <div class="footer-actions">
+        <button type="button" id="undoBtn" class="action-btn">Deshacer última</button>
+        <button type="button" id="resetBtn" class="action-btn action-danger">Reiniciar partida</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Ventana / hoja inferior para asignar el punto -->
+  <div class="sheet-backdrop" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetWord" hidden>
+    <div class="sheet-box">
+      <p class="sheet-subtitle" id="sheetSubtitle">¿Quién gana el punto?</p>
+      <h3 class="sheet-word" id="sheetWord"></h3>
+
+      <div class="sheet-teams">
+        <button type="button" class="sheet-btn sheet-btn-team sheet-btn-a" data-team="A">Equipo A</button>
+        <button type="button" class="sheet-btn sheet-btn-team sheet-btn-b" data-team="B">Equipo B</button>
+      </div>
+
+      <button type="button" class="sheet-btn sheet-btn-neutral" data-team="N">Nadie (solo tachar)</button>
+      <button type="button" id="unmarkBtn" class="sheet-btn sheet-btn-unmark" data-team="UNMARK" hidden>Quitar marca</button>
+      <button type="button" class="sheet-btn sheet-btn-cancel" data-team="">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Aviso breve flotante -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
